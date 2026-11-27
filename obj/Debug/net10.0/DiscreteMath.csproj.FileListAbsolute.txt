@@ -1,0 +1,14 @@
+D:\🏫 University\2nd_Year\DiscreteMath\bin\Debug\net10.0\DiscreteMath.exe
+D:\🏫 University\2nd_Year\DiscreteMath\bin\Debug\net10.0\DiscreteMath.deps.json
+D:\🏫 University\2nd_Year\DiscreteMath\bin\Debug\net10.0\DiscreteMath.runtimeconfig.json
+D:\🏫 University\2nd_Year\DiscreteMath\bin\Debug\net10.0\DiscreteMath.dll
+D:\🏫 University\2nd_Year\DiscreteMath\bin\Debug\net10.0\DiscreteMath.pdb
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\DiscreteMath.GeneratedMSBuildEditorConfig.editorconfig
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\DiscreteMath.AssemblyInfoInputs.cache
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\DiscreteMath.AssemblyInfo.cs
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\DiscreteMath.csproj.CoreCompileInputs.cache
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\DiscreteMath.dll
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\refint\DiscreteMath.dll
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\DiscreteMath.pdb
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\DiscreteMath.genruntimeconfig.cache
+D:\🏫 University\2nd_Year\DiscreteMath\obj\Debug\net10.0\ref\DiscreteMath.dll

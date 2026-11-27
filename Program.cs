@@ -1,0 +1,180 @@
+﻿using System;
+using System.Collections.Generic;
+
+class FoodOrdering
+{
+    static void Main()
+    {
+        string[] mains  = { "Burger", "Pizza", "Pasta" };
+        string[] drinks = { "Coke", "Juice", "Water" };
+
+        Dictionary<string, double> prices = new Dictionary<string, double>
+        {
+            { "Burger", 80 }, { "Pizza", 150 }, { "Pasta", 120 },
+            { "Coke", 40 },   { "Juice", 50 },  { "Water", 20 }
+        };
+
+        string[] cash    = { "Cash", "Coins" };
+        string[] cards   = { "Credit Card", "Debit Card" };
+        string[] eWallet = { "GCash", "Maya", "PayPal" };
+
+        Dictionary<string, List<string>> orders = new Dictionary<string, List<string>>();
+
+        Console.Write("Customer name: ");
+        string customer = Console.ReadLine();
+
+        // ----- MENU -----
+        Console.WriteLine("\n===== MENU =====");
+        for (int i = 0; i < mains.Length; i++)
+            Console.WriteLine($"{i + 1}. {mains[i],-8} P{prices[mains[i]]}");
+        for (int i = 0; i < drinks.Length; i++)
+            Console.WriteLine($"{i + 4}. {drinks[i],-8} P{prices[drinks[i]]}");
+        Console.WriteLine("0. Done ordering");
+
+        // ----- MEAL COMBOS -----
+        Console.WriteLine("\n===== MEAL COMBOS =====");
+        foreach (string m in mains)
+            foreach (string d in drinks)
+                Console.WriteLine($"{m} + {d}  P{prices[m] + prices[d]}");
+
+        List<string> names = new List<string>();
+        List<int> qtys = new List<int>();
+        double total = 0;
+
+        // ----- ORDER -----
+        while (true)
+        {
+            Console.Write("\nChoose item: ");
+            int choice = int.Parse(Console.ReadLine());
+            if (choice == 0) break;
+
+            string name = "";
+
+            switch (choice)
+            {
+                case 1: name = "Burger"; break;
+                case 2: name = "Pizza";  break;
+                case 3: name = "Pasta";  break;
+                case 4: name = "Coke";   break;
+                case 5: name = "Juice";  break;
+                case 6: name = "Water";  break;
+                default:
+                    Console.WriteLine("Invalid item.");
+                    continue;
+            }
+
+            Console.Write("Quantity: ");
+            int qty = int.Parse(Console.ReadLine());
+
+            int index = names.IndexOf(name);
+            if (index >= 0)
+                qtys[index] += qty;
+            else
+            {
+                names.Add(name);
+                qtys.Add(qty);
+            }
+            total += prices[name] * qty;
+        }
+
+        orders[customer] = names;
+
+        // ----- PAYMENT -----
+        int ways = cash.Length + cards.Length + eWallet.Length;
+
+        Console.WriteLine("\n===== PAYMENT =====");
+        Console.WriteLine("1. Cash:     " + string.Join(", ", cash));
+        Console.WriteLine("2. Card:     " + string.Join(", ", cards));
+        Console.WriteLine("3. E-wallet: " + string.Join(", ", eWallet));
+        Console.WriteLine("Total payment options: " + ways);
+        Console.Write("Choose payment type: ");
+        int pay = int.Parse(Console.ReadLine());
+
+        string method = "";
+        double given = 0;
+
+        switch (pay)
+        {
+            case 1:
+                method = "Cash";
+                do
+                {
+                    Console.Write("Amount given: P");
+                    given = double.Parse(Console.ReadLine());
+                    if (given < total)
+                        Console.WriteLine("Not enough. Total is P" + total);
+                } while (given < total);
+                break;
+            case 2:
+                method = "Card";
+                break;
+            case 3:
+                method = "E-wallet";
+                break;
+            default:
+                method = "Cash";
+                break;
+        }
+
+        // ----- RECEIPT -----
+        Console.WriteLine("\n==============================");
+        Console.WriteLine("           RECEIPT");
+        Console.WriteLine("==============================");
+        Console.WriteLine("Customer: " + customer);
+        Console.WriteLine("------------------------------");
+
+        List<string> items = orders[customer];
+        for (int i = 0; i < items.Count; i++)
+        {
+            double price = prices[items[i]];
+            Console.WriteLine($"{items[i],-10} {qtys[i]} x {price}  = {qtys[i] * price}");
+        }
+
+        Console.WriteLine("------------------------------");
+        Console.WriteLine("Total:   P" + total);
+        Console.WriteLine("Payment: " + method);
+
+        if (pay == 1)
+        {
+            Console.WriteLine("Given:   P" + given);
+            Console.WriteLine("Change:  P" + (given - total));
+        }
+
+        Console.WriteLine("==============================");
+        Console.WriteLine("   Thank you, come again!");
+        Console.WriteLine("==============================");
+
+        // ----- SERVING ORDER -----
+        string[] queue = items.ToArray();
+        Console.WriteLine("\nPossible serving orders for this order:");
+
+        if (queue.Length <= 4)
+        {
+            int count = 0;
+            Arrange(queue, 0, ref count);
+            Console.WriteLine("Total arrangements: " + count);
+        }
+        else
+        {
+            long f = 1;
+            for (int i = 2; i <= queue.Length; i++) f *= i;
+            Console.WriteLine("Total arrangements: " + f);
+        }
+    }
+
+    static void Arrange(string[] arr, int start, ref int count)
+    {
+        if (start == arr.Length)
+        {
+            count++;
+            Console.WriteLine($"  {count}. " + string.Join(" -> ", arr));
+            return;
+        }
+        for (int i = start; i < arr.Length; i++)
+        {
+            (arr[start], arr[i]) = (arr[i], arr[start]);
+            Arrange(arr, start + 1, ref count);
+            (arr[start], arr[i]) = (arr[i], arr[start]);
+        }
+    }
+}
