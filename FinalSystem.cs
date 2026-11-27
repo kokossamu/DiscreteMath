@@ -1,8 +1,7 @@
-
 using System;
 using System.Collections.Generic;
 
-class FoodOrdering
+class DiscreteMath
 {
     static void Main()
     {

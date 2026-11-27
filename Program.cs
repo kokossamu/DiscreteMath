@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 class FoodOrdering
 {
-    static void Main()
+    static void OldMain()
     {
         string[] mains  = { "Burger", "Pizza", "Pasta" };
         string[] drinks = { "Coke", "Juice", "Water" };
