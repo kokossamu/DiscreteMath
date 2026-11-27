@@ -16,7 +16,7 @@ class FoodOrdering
 
         string[] cash    = { "Cash", "Coins" };
         string[] cards   = { "Credit Card", "Debit Card" };
-        string[] eWallet = { "GCash", "Maya", "PayPal" };
+        string[] eWallet = { "GCash", "Maya", "Maribank" };
 
         Dictionary<string, List<string>> orders = new Dictionary<string, List<string>>();
 

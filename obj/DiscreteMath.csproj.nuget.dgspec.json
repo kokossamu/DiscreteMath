@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\🏫 University\\2nd_Year\\DiscreteMath\\DiscreteMath.csproj": {}
+    "D:\\🏫 University\\2nd_Year\\DMath_draft\\DiscreteMath.csproj": {}
   },
   "projects": {
-    "D:\\🏫 University\\2nd_Year\\DiscreteMath\\DiscreteMath.csproj": {
+    "D:\\🏫 University\\2nd_Year\\DMath_draft\\DiscreteMath.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\🏫 University\\2nd_Year\\DiscreteMath\\DiscreteMath.csproj",
+        "projectUniqueName": "D:\\🏫 University\\2nd_Year\\DMath_draft\\DiscreteMath.csproj",
         "projectName": "DiscreteMath",
-        "projectPath": "D:\\🏫 University\\2nd_Year\\DiscreteMath\\DiscreteMath.csproj",
+        "projectPath": "D:\\🏫 University\\2nd_Year\\DMath_draft\\DiscreteMath.csproj",
         "packagesPath": "C:\\Users\\USER\\.nuget\\packages\\",
-        "outputPath": "D:\\🏫 University\\2nd_Year\\DiscreteMath\\obj\\",
+        "outputPath": "D:\\🏫 University\\2nd_Year\\DMath_draft\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\USER\\AppData\\Roaming\\NuGet\\NuGet.Config"
