@@ -5,9 +5,11 @@ class ReeseTesting
 {
     public static void Main()
     {
-        string[] mains = { "Burger", "Pizza", "Pasta" };
-        string[] drinks = { "Coke", "Juice", "Water" };
+        string[] mains = { "Burger", "Pizza", "Pasta" };  // CARTESIAN PRODUCT: Set A (main dishes)
+        string[] drinks = { "Coke", "Juice", "Water" };   // CARTESIAN PRODUCT: Set B (drinks)
 
+        
+        // FUNCTION: item -> price
         Dictionary<string, double> prices = new Dictionary<string, double>
         {
             { "Burger", 80 }, { "Pizza", 150 }, { "Pasta", 120 },
@@ -17,9 +19,9 @@ class ReeseTesting
         string[] cash = { "Cash", "Coins" };
         string[] cards = { "Credit Card", "Debit Card" };
         string[] eWallet = { "GCash", "Maya", "Maribank" };
-
-        Dictionary<string, List<string>> orders =
-            new Dictionary<string, List<string>>();
+        
+        Dictionary<string, List<string>> orders =        // FUNCTION: customer -> order (items they ordered)
+            new Dictionary<string, List<string>>();      // DOMAIN = customer names, RANGE = lists of ordered items
 
         Console.WriteLine("==============================");
         Console.WriteLine("      WELCOME TO OUR CAFE");
@@ -117,6 +119,8 @@ class ReeseTesting
         orders[customer] = names;
 
         // ----- PAYMENT -----
+
+        // SUM RULE: The total number of payment options 
         int ways = cash.Length + cards.Length + eWallet.Length;
 
         Console.WriteLine("\n============ PAYMENT ============");
@@ -124,7 +128,7 @@ class ReeseTesting
         Console.WriteLine("  [1] Cash      (" + string.Join(", ", cash) + ")");
         Console.WriteLine("  [2] Card      (" + string.Join(", ", cards) + ")");
         Console.WriteLine("  [3] E-wallet  (" + string.Join(", ", eWallet) + ")");
-        //SUM RULE COMPUTES THE TOTAL PAYMENT OPTIONS WHERE USERS CAN ONLY CHOOSE 1
+
         Console.WriteLine("\nTotal payment options available: " + ways);
 
         // Display accumulated order total
@@ -207,6 +211,8 @@ class ReeseTesting
         Console.WriteLine("==============================");
 
         // ----- SERVING ORDER -----
+
+        //PERMUTATION
         string[] queue = items.ToArray();
 
         Console.WriteLine("\n================= SERVING ORDER =================");
