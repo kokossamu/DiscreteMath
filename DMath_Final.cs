@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
 
-class DiscreteMath
+class ReeseTesting
 {
-    static void Main()
+    public static void Main()
     {
         string[] mains = { "Burger", "Pizza", "Pasta" };
         string[] drinks = { "Coke", "Juice", "Water" };
@@ -30,7 +30,7 @@ class DiscreteMath
         // ----- MENU -----
         Console.WriteLine("\nHello, " + customer + "! Here is our menu.");
         Console.WriteLine("Type the NUMBER of the item you want to order.");
-        Console.WriteLine("\n===== MENU =====");
+        Console.WriteLine("\n======= MENU =======");
 
         Console.WriteLine("--- Main Dishes ---");
         for (int i = 0; i < mains.Length; i++)
@@ -43,7 +43,7 @@ class DiscreteMath
         Console.WriteLine("\n  [0] Finish ordering");
 
         // CARTESIAN PRODUCT
-        Console.WriteLine("\n===== MEAL COMBOS (1 main dish + 1 drink) =====");
+        Console.WriteLine("\n========== MEAL COMBOS (1 main dish + 1 drink) ==========");
         Console.WriteLine("For your reference, these are all possible combinations:");
 
         foreach (string m in mains)
@@ -56,7 +56,7 @@ class DiscreteMath
         double total = 0;
 
         // ----- ORDER -----
-        Console.WriteLine("\n===== PLACE YOUR ORDER =====");
+        Console.WriteLine("\n================== PLACE YOUR ORDER ==================");
         Console.WriteLine("Steps: (1) Enter an item number  (2) Enter the quantity.");
         Console.WriteLine("Repeat for each item. Enter 0 when you are done.");
 
@@ -119,7 +119,7 @@ class DiscreteMath
         // ----- PAYMENT -----
         int ways = cash.Length + cards.Length + eWallet.Length;
 
-        Console.WriteLine("\n===== PAYMENT =====");
+        Console.WriteLine("\n============ PAYMENT ============");
         Console.WriteLine("Choose how you would like to pay:");
         Console.WriteLine("  [1] Cash      (" + string.Join(", ", cash) + ")");
         Console.WriteLine("  [2] Card      (" + string.Join(", ", cards) + ")");
@@ -130,42 +130,47 @@ class DiscreteMath
         // Display accumulated order total
         Console.WriteLine("\nAMOUNT TO PAY: P" + total);
 
-        Console.Write("-> Enter payment type (1, 2, or 3): ");
-        int pay = int.Parse(Console.ReadLine());
+        int pay = 0;
 
-        string method = "";
-        double given = 0;
-
-        switch (pay)
+        while (pay < 1 || pay > 3)
         {
-            case 1:
-                method = "Cash";
+            Console.Write("-> Enter payment type (1, 2, or 3): ");
 
-                do
-                {
-                    Console.Write("-> Enter the amount you are paying: P");
-                    given = double.Parse(Console.ReadLine());
-
-                    if (given < total)
-                        Console.WriteLine("Not enough. Your total is P" + total + ". Please enter a higher amount.");
-
-                } while (given < total);
-
-                break;
-
-            case 2:
-                method = "Card";
-                break;
-
-            case 3:
-                method = "E-wallet";
-                break;
-
-            default:
-                method = "Cash";
-                break;
+            if (!int.TryParse(Console.ReadLine(), out pay) || pay < 1 || pay > 3)
+            {
+                Console.WriteLine("Invalid payment type. Please enter 1, 2, or 3.");
+                pay = 0;
+            }
         }
+            string method = "";
+            double given = 0;
 
+            switch (pay)
+            {
+                case 1:
+                    method = "Cash";
+
+                    do
+                    {
+                        Console.Write("-> Enter the amount you are paying: P");
+                        given = double.Parse(Console.ReadLine());
+
+                        if (given < total)
+                            Console.WriteLine("Not enough. Your total is P" + total + ". Please enter a higher amount.");
+
+                    } while (given < total);
+
+                    break;
+
+                case 2:
+                    method = "Card";
+                    break;
+
+                case 3:
+                    method = "E-wallet";
+                    break;
+            }
+            
         // ----- RECEIPT -----
         Console.WriteLine("\n==============================");
         Console.WriteLine("           RECEIPT");
@@ -204,7 +209,7 @@ class DiscreteMath
         // ----- SERVING ORDER -----
         string[] queue = items.ToArray();
 
-        Console.WriteLine("\n===== SERVING ORDER =====");
+        Console.WriteLine("\n================= SERVING ORDER =================");
         Console.WriteLine("These are the different orders in which your items can be served:");
 
         if (queue.Length <= 4)
